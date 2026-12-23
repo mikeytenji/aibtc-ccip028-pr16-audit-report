@@ -1,0 +1,12 @@
+C control not-last: alice mia=500 ustx=95047 pool5={"mia":"1001","sellers":"2","price":"19000000000"}
+C alice withdraw deny[book MIA eq mia, book STX eq ustx]: result=(ok u0) burns=[]
+A F1 last-seller: bob mia=500 ustx=94952 pool5 mia=501 sellers=1 (dust=1)
+A bob withdraw deny[book MIA eq mia, book STX eq ustx]: ABORTED (tx rolled back) :: Call contract function error: ccd015-redemption-book-mia-stx::withdraw(u500) -> Post-condition check failure on fungible asset ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.mock-mia::miamicoin owned by ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.ccd015-redemption-book-mia-stx: 500 SentEq 501
+A after: bob position={"pool":"5","mia":"500","ustx":"94952"} pool5 mia=501
+D loosened: bob mia=500 dust=1
+D bob withdraw deny[book MIA eq mia+dust, book STX eq ustx]: result=(ok u0) burns=[ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.ccd015-redemption-book-mia-stx burned 1]
+E move last-seller: bob mia=500 ustx=94952 pool5 mia=501
+E bob move->6 deny[seller MIA eq mia, book MIA eq mia, book STX eq ustx]: ABORTED (tx rolled back) :: Call contract function error: ccd015-redemption-book-mia-stx::move(u6) -> Post-condition check failure on fungible asset ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.mock-mia::miamicoin owned by ST1PQHQKV0RJXZFY1DGX8MNSNYVE3VGZJSRTPGZGM.ccd015-redemption-book-mia-stx: 500 SentEq 501
+B control no-dust: bob mia=1000 pool5 mia=1000
+B bob withdraw deny[book MIA eq mia]: result=(ok u0) burns=[]
+DONE
